@@ -62,6 +62,29 @@ describe('AccessPolicy', () => {
     await shutdownApp();
   });
 
+  test('Search AccessPolicy by identifier', () =>
+    withTestContext(async () => {
+      const identifier = randomUUID();
+
+      const accessPolicy = await systemRepo.createResource<AccessPolicy>({
+        resourceType: 'AccessPolicy',
+        name: 'Test Access Policy',
+        identifier: [{ system: 'https://example.com/access-policy', value: identifier }],
+      });
+      expect(accessPolicy.identifier?.[0]?.value).toStrictEqual(identifier);
+
+      const searchResult = await systemRepo.searchResources<AccessPolicy>(
+        parseSearchRequest(`AccessPolicy?identifier=${identifier}`)
+      );
+      expect(searchResult).toHaveLength(1);
+      expect(searchResult[0].id).toStrictEqual(accessPolicy.id);
+
+      const emptyResult = await systemRepo.searchResources<AccessPolicy>(
+        parseSearchRequest(`AccessPolicy?identifier=${randomUUID()}`)
+      );
+      expect(emptyResult).toHaveLength(0);
+    }));
+
   test('Access policy restricting read', () =>
     withTestContext(async () => {
       const patient = await systemRepo.createResource<Patient>({
