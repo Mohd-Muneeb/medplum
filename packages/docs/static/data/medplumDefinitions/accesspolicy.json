@@ -164,6 +164,23 @@
       "depth": 1,
       "types": [
         {
+      "name": "identifier",
+      "depth": 1,
+      "types": [
+        {
+          "datatype": "Identifier",
+          "documentLocation": "datatype"
+        }
+      ],
+      "path": "AccessPolicy.identifier",
+      "min": 0,
+      "max": "*",
+      "short": "An identifier for this access policy",
+      "definition": "An identifier for this access policy.",
+      "comment": "",
+      "inherited": false
+    },
+    {
           "datatype": "string"
         }
       ],
@@ -429,6 +446,12 @@
     }
   ],
   "searchParameters": [
+    {
+      "name": "identifier",
+      "type": "token",
+      "description": "The identifier of the access policy",
+      "expression": "AccessPolicy.identifier"
+    },
     {
       "name": "name",
       "type": "string",
